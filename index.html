@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tetris Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div>
+          <p class="eyebrow">arcade demo</p>
+          <h1>TETRIS</h1>
+        </div>
+        <p id="banner" class="banner" aria-live="polite"></p>
+      </header>
+
+      <main class="layout">
+        <aside class="panel">
+          <h2>ホールド</h2>
+          <canvas id="hold" width="128" height="96" aria-label="ホールド中のミノ"></canvas>
+          <p class="hint">C / Shift</p>
+        </aside>
+
+        <section class="stage-wrap">
+          <canvas id="board" width="320" height="640" aria-label="テトリスの盤面"></canvas>
+          <div id="overlay" class="overlay">
+            <p id="overlay-kicker" class="overlay-kicker">ready</p>
+            <h2 id="overlay-title">テトリス</h2>
+            <p id="overlay-body">Enter かクリックで開始</p>
+            <button id="start" type="button">スタート</button>
+          </div>
+        </section>
+
+        <aside class="panel stats">
+          <h2>ネクスト</h2>
+          <canvas id="next" width="128" height="360" aria-label="次のミノ"></canvas>
+          <dl>
+            <div>
+              <dt>スコア</dt>
+              <dd id="score">0</dd>
+            </div>
+            <div>
+              <dt>ベスト</dt>
+              <dd id="best">0</dd>
+            </div>
+            <div>
+              <dt>ライン</dt>
+              <dd id="lines">0</dd>
+            </div>
+            <div>
+              <dt>レベル</dt>
+              <dd id="level">1</dd>
+            </div>
+          </dl>
+        </aside>
+      </main>
+
+      <section class="keys" aria-label="操作説明">
+        <span><kbd>←</kbd><kbd>→</kbd> 移動</span>
+        <span><kbd>↑</kbd> / <kbd>X</kbd> 回転</span>
+        <span><kbd>Z</kbd> 逆回転</span>
+        <span><kbd>↓</kbd> ソフトドロップ</span>
+        <span><kbd>Space</kbd> ハードドロップ</span>
+        <span><kbd>C</kbd> ホールド</span>
+        <span><kbd>P</kbd> 一時停止</span>
+      </section>
+
+      <div class="pad" aria-label="タッチ操作">
+        <button type="button" data-action="left">←</button>
+        <button type="button" data-action="right">→</button>
+        <button type="button" data-action="ccw">↺</button>
+        <button type="button" data-action="cw">↻</button>
+        <button type="button" data-action="hold">H</button>
+        <button type="button" data-action="soft">↓</button>
+        <button type="button" data-action="hard">⤓</button>
+      </div>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>
